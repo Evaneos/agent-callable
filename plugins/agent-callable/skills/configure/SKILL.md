@@ -170,8 +170,10 @@ mask_secrets = true
 
 ```bash
 which agent-callable || {
-  gh release download --repo Evaneos/agent-callable --pattern '*_linux_amd64.tar.gz' -D /tmp
-  tar xzf /tmp/agent-callable_*_linux_amd64.tar.gz -C /tmp
+  os=$(uname -s | tr '[:upper:]' '[:lower:]')   # linux | darwin
+  arch=$(uname -m); case "$arch" in x86_64) arch=amd64 ;; aarch64) arch=arm64 ;; esac
+  gh release download --repo Evaneos/agent-callable --pattern "*_${os}_${arch}.tar.gz" -D /tmp
+  tar xzf /tmp/agent-callable_*_"${os}_${arch}".tar.gz -C /tmp
   echo "Move /tmp/agent-callable to a directory in your PATH"
 }
 agent-callable --init-config   # generate default configs
