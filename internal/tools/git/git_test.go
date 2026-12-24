@@ -240,6 +240,8 @@ func TestGitEdgeCases(t *testing.T) {
 		// rm with force
 		{"rm", "-f", "file.go"},
 		{"rm", "--force", "-r", "dir/"},
+		{"rm", "-rf", "dir/"},
+		{"rm", "-fr", "dir/"},
 		// push variants
 		{"push", "--force"},
 		{"push", "origin", "main"},
