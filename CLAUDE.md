@@ -53,9 +53,10 @@ For a runtime usage example in another project, see `SAMPLE_CLAUDE.md`.
 ## Versioning & release
 
 Single semver `v<major>.<minor>.<patch>` for both binary and plugin.
-Source of truth: `plugins/agent-callable/.claude-plugin/plugin.json` → `version` field.
-To release: edit `version` in plugin.json, then `make tag` (commits plugin.json + README badge + marketplace.json, creates annotated tag).
-GoReleaser runs in CI (GitHub Actions) on tag push — do not run locally.
+To release: merge the Release PR that release-please maintains on `main`. It bumps `plugin.json` and `marketplace.json`; never edit these versions by hand, nor push a `v*` tag.
+The commit type decides the release: `feat` → minor, `fix`/`perf`/`revert` → patch, breaking (`!`) → minor while in 0.x. `build`, `ci`, `docs`, `chore` alone open no Release PR.
+To release without any of these (e.g. rebuild for a Go stdlib fix), put a `Release-As: x.y.z` footer in a commit.
+GoReleaser runs in CI, in the release-please workflow — do not run locally. If its job fails, use "Re-run failed jobs": "Re-run all jobs" skips the build and leaves the draft without archives.
 `make build-all` and `make package` are for local dev only.
 
 ## Dev workflow
