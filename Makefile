@@ -68,15 +68,18 @@ repair:
 
 # Create annotated tag from plugin.json version
 tag:
-	@ver=$$(jq -r .version $(PLUGIN_SRC)/.claude-plugin/plugin.json); \
+	@set -e; \
+	ver=$$(jq -er .version $(PLUGIN_SRC)/.claude-plugin/plugin.json); \
 	if git rev-parse "v$$ver" >/dev/null 2>&1; then \
 		echo "Tag v$$ver already exists"; exit 1; \
 	fi; \
-	sed -i "s|release-v[0-9.]*-blue|release-v$$ver-blue|" README.md; \
-	jq --arg v "$$ver" '.plugins[0].version = $$v' .claude-plugin/marketplace.json > .claude-plugin/marketplace.json.tmp \
-		&& mv .claude-plugin/marketplace.json.tmp .claude-plugin/marketplace.json; \
+	sed "s|release-v[0-9.]*-blue|release-v$$ver-blue|" README.md > README.md.tmp; \
+	mv README.md.tmp README.md; \
+	jq --arg v "$$ver" '.plugins[0].version = $$v' .claude-plugin/marketplace.json > .claude-plugin/marketplace.json.tmp; \
+	mv .claude-plugin/marketplace.json.tmp .claude-plugin/marketplace.json; \
 	if git diff --quiet HEAD -- $(PLUGIN_SRC)/.claude-plugin/plugin.json README.md .claude-plugin/marketplace.json; then :; else \
-		git add $(PLUGIN_SRC)/.claude-plugin/plugin.json README.md .claude-plugin/marketplace.json && git commit -m "chore: bump version to v$$ver"; \
+		git add $(PLUGIN_SRC)/.claude-plugin/plugin.json README.md .claude-plugin/marketplace.json; \
+		git commit -m "chore: bump version to v$$ver"; \
 	fi; \
 	git tag -a "v$$ver" -m "v$$ver"; \
 	echo "Created tag v$$ver"
