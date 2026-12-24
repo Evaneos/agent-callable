@@ -160,7 +160,7 @@ func (t *Tool) Check(args []string, _ spec.RuntimeCtx) spec.Result {
 		}
 		return spec.Allow()
 	case "rm":
-		if spec.ContainsAny(args, "-f", "--force") {
+		if spec.ContainsAny(args, "-f", "--force", "-rf", "-fr") {
 			return spec.Deny("git rm with force not allowed")
 		}
 		return spec.Allow()
