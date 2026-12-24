@@ -1,11 +1,18 @@
 version: 2
 updates:
+  # `fix` so that release-please ships the bump: the modules are compiled into the binary.
   - package-ecosystem: gomod
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: fix
+      include: scope
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope

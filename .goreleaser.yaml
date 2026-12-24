@@ -38,25 +38,17 @@ checksum:
   name_template: checksums.txt
   algorithm: sha256
 
+# release-please writes the release notes.
 changelog:
-  sort: asc
-  filters:
-    exclude:
-      - "^docs:"
-      - "^test:"
-      - "^chore:"
-      - "^ci:"
-      - Merge pull request
-      - Merge branch
+  disable: true
 
 release:
   github:
     owner: Evaneos
     name: agent-callable
-  draft: false
+  # Releases are immutable once published: release-please leaves a draft, GoReleaser
+  # adds the archives to it, then publishes.
+  use_existing_draft: true
+  # Lets a failed upload be re-run on the same draft.
+  replace_existing_artifacts: true
   prerelease: auto
-  mode: replace
-  footer: |
-    ## Installation
-
-    Download the archive matching your platform below, or build from source (`make install`).
